@@ -1,0 +1,15 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Local development settings
+.vscode/
+
+# Personal photos and test videos
+uploads/
+test-photos/
+*.mp4
+*.webm
+
+# Dependencies for future development
+node_modules/

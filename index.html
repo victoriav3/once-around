@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Once Around</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda&family=Caveat&family=Cormorant+Garamond&family=DM+Sans&family=IBM+Plex+Mono&family=Italiana&family=Playfair+Display&family=Space+Grotesk&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <main>
+
+        <header class="site-header">
+        
+            <div class="brand">
+        
+                <div class="brand-orbit" aria-hidden="true">
+                    <span></span>
+                </div>
+        
+                <h1>once around.</h1>
+        
+            </div>
+        
+        </header>
+
+        <!-- Starting page -->
+
+        <section id="startScreen">
+        
+            <p class="tagline">
+                Life keeps moving. Memories stay.
+            </p>
+        
+            <button id="yearBtn" class="start-option">
+        
+                <strong>Year recap</strong>
+        
+                <span>12 months of memories</span>
+        
+            </button>
+        
+            <div class="custom-option">
+        
+                <strong>Custom recap</strong>
+        
+                <p>Any journey, chapter or experience.</p>
+        
+                <label for="collectionCount">
+                    Number of collections
+                </label>
+        
+                <select id="collectionCount"></select>
+        
+                <button id="customBtn" class="primary">
+                    Get started
+                </button>
+        
+            </div>
+        
+        </section>
+
+        <!-- Main editor -->
+
+        <section id="editorScreen" hidden>
+        
+            <div class="editor-workspace">
+        
+                <div class="canvas-area">
+        
+                    <div id="preview">
+        
+                        <canvas id="reelCanvas" width="1080" height="1920">
+                        </canvas>
+        
+                        <div id="collectionControls"></div>
+        
+                        <button id="textControl" aria-label="Edit centre text">
+                        </button>
+        
+                    </div>
+        
+                    <p class="editor-hint">
+                        Tap a collection or the centre text to edit.
+                    </p>
+        
+                </div>
+        
+                <div class="editor-panel">
+        
+                    <div class="appearance-controls">
+        
+                        <button id="editTextBtn" class="secondary">
+                            <span class="tool-symbol">Aa</span>
+                            Text
+                        </button>
+        
+                        <button id="themeBtn" class="secondary">
+                            <span class="tool-symbol">◎</span>
+                            Theme
+                        </button>
+        
+                        <button id="backgroundBtn" class="secondary">
+                            <span class="tool-symbol">◐</span>
+                            Colour
+                        </button>
+        
+                        <button id="photoStyleBtn" class="secondary">
+                            <span class="tool-symbol">▧</span>
+                            Photo style
+                        </button>
+        
+                    </div>
+        
+                    <div class="timing-card">
+        
+                        <div class="photo-stats">
+                            <span id="photoCount">0 photos</span>
+                            <span id="reelDuration">0s</span>
+                        </div>
+        
+                        <div class="speed-control">
+        
+                            <label for="photoSpeed">
+                                Photo speed
+                            </label>
+        
+                            <select id="photoSpeed">
+                                <option value="0.4">Slower</option>
+                                <option value="0.25" selected>Normal</option>
+                                <option value="0.15">Faster</option>
+                            </select>
+        
+                        </div>
+        
+                        <p id="recommendation"></p>
+        
+                    </div>
+        
+                    <div class="action-buttons">
+        
+                        <button id="previewBtn" class="secondary" disabled>
+                            ▶ Play preview
+                        </button>
+        
+                        <button id="exportBtn" class="primary" disabled>
+                            Generate video
+                        </button>
+        
+                    </div>
+        
+                    <section class="export-section">
+        
+                        <div id="exportProgress" hidden>
+        
+                            <progress id="progressBar" value="0" max="100">
+                            </progress>
+        
+                            <p id="exportStatus"></p>
+        
+                        </div>
+        
+                        <a id="downloadLink" class="download-button" hidden>
+                            Download video
+                        </a>
+        
+                    </section>
+        
+                    <button id="backBtn" class="secondary">
+                        Start a new recap
+                    </button>
+        
+                </div>
+        
+            </div>
+        
+        </section>
+
+        <footer class="site-footer">
+        
+            <p>
+                Your memories stay yours.
+                Photos are processed on your device.
+            </p>
+        
+            <p>
+                Tag me!
+                <a href="https://www.instagram.com/victoria.jujuu?bqrl=azdlMHNjaTR5am50" target="_blank" rel="noopener noreferrer">
+                    IG: victoria.jujuu
+                </a>
+            </p>
+        
+            <p>© 2026 
+            <a href="https://github.com/victoriav3" target="_blank" rel="noopener noreferrer">
+                Victoria Veprek
+            </a>
+                · Once Around · v1.0 Beta</p>
+        
+        </footer>
+        
+    </main>
+
+    <!-- Collection editing panel -->
+
+    <dialog id="collectionDialog">
+
+        <div class="dialog-header">
+            <h2>Edit collection</h2>
+            <button id="closeCollection" class="icon-button">
+                ×
+            </button>
+        </div>
+
+        <label for="collectionName">Collection name</label>
+
+        <input id="collectionName" type="text" maxlength="30">
+
+        <p id="collectionInfo"></p>
+
+        <div id="photoList"></div>
+
+        <label class="upload-button">
+            + Add photos
+            <input id="photoInput" type="file" accept="image/*" multiple>
+        </label>
+
+    </dialog>
+
+    <!-- Text editing panel -->
+
+    <dialog id="textDialog">
+    
+        <div class="dialog-header">
+            <h2>Edit text</h2>
+    
+            <button id="closeText" class="icon-button">
+                ×
+            </button>
+        </div>
+    
+        <div class="text-group">
+    
+            <input id="mainText" type="text" placeholder="First line">
+    
+            <div class="text-options">
+    
+                <select id="mainFont"></select>
+    
+                <select id="mainSize">
+                    <option value="42">Small</option>
+                    <option value="68">Medium</option>
+                    <option value="96">Large</option>
+                </select>
+    
+            </div>
+    
+        </div>
+    
+        <div class="text-group">
+    
+            <input id="subText" type="text" placeholder="Second line">
+    
+            <div class="text-options">
+    
+                <select id="subFont"></select>
+    
+                <select id="subSize">
+                    <option value="42">Small</option>
+                    <option value="68">Medium</option>
+                    <option value="96">Large</option>
+                </select>
+    
+            </div>
+    
+        </div>
+    
+        <div class="color-row">
+    
+            <label>
+                <input id="autoTextColor" type="checkbox" checked>
+    
+                Automatic text colour
+            </label>
+    
+            <input id="textColor" type="color" value="#393630">
+    
+        </div>
+    
+    </dialog>
+
+    <dialog id="backgroundDialog">
+    
+        <div class="dialog-header">
+            <h2>Background</h2>
+    
+            <button id="closeBackground" class="icon-button">
+                ×
+            </button>
+        </div>
+    
+        <div id="backgroundSwatches"></div>
+    
+        <div class="color-row">
+    
+            <label for="customBackground">
+                Custom colour
+            </label>
+    
+            <input id="customBackground" type="color" value="#eee8db">
+    
+        </div>
+    
+    </dialog>
+
+    <dialog id="themeDialog">
+    
+        <div class="dialog-header">
+    
+            <h2>Choose a theme</h2>
+    
+            <button id="closeTheme" class="icon-button">
+                ×
+            </button>
+    
+        </div>
+    
+        <div id="themeOptions"></div>
+    
+        <h3 class="small-heading">
+            Recommended colours
+        </h3>
+    
+        <div id="themeColors"></div>
+    
+    </dialog>
+
+    <dialog id="photoStyleDialog">
+    
+        <div class="dialog-header">
+    
+            <h2>Photo style</h2>
+    
+            <button id="closePhotoStyle" class="icon-button">
+                ×
+            </button>
+    
+        </div>
+    
+        <div id="photoStyleOptions"></div>
+    
+    </dialog>
+
+    <dialog id="cropDialog">
+    
+        <div class="dialog-header">
+    
+            <h2>Edit photo</h2>
+    
+            <button id="closeCrop" class="icon-button">
+                ×
+            </button>
+    
+        </div>
+    
+        <canvas id="cropPreview" width="300" height="300">
+        </canvas>
+    
+        <select id="cropMode">
+            <option value="original">Original</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+            <option value="square">Square</option>
+        </select>
+    
+        <label for="cropX">Horizontal position</label>
+    
+        <input id="cropX" type="range" min="0" max="100" value="50">
+    
+        <label for="cropY">Vertical position</label>
+    
+        <input id="cropY" type="range" min="0" max="100" value="50">
+    
+    </dialog>
+
+    <script src="themes.js"></script>
+    <script src="script.js"></script>
+    <script src="export.js"></script>
+
+
+
+</body>
+
+</html>
