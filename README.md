@@ -6,6 +6,12 @@ Once Around is a browser-based creative tool for turning
 photographs into animated recaps of life's journeys,
 chapters and experiences.
 
+## Try it out
+
+[**Launch Once Around ↗**](https://once-around-bvh.pages.dev/)
+
+Free to use · No account required
+
 ## Features
 
 - Annual and custom recaps with up to 12 collections
