@@ -70,6 +70,38 @@
         
             </div>
         
+            <section id="savedRecapSection" class="saved-recap" hidden>
+            
+                <h2>Your saved recap</h2>
+            
+                <button id="continueRecapBtn" class="saved-recap-card">
+            
+                    <span class="saved-recap-icon">↺</span>
+            
+                    <span class="saved-recap-details">
+                        <strong>Continue editing</strong>
+                        <span id="savedRecapSummary"></span>
+                        <small>Saved on this device</small>
+                    </span>
+            
+                    <span>→</span>
+            
+                </button>
+            
+                <p class="draft-note">
+                    One draft can be saved at a time in this browser.
+                    Clearing browser data may remove your progress.
+                    Drafts do not sync between devices.
+                </p>
+            
+                <button id="deleteRecapBtn" class="draft-delete">
+                    Delete saved recap
+                </button>
+            
+            </section>
+            
+            <p id="draftHomeStatus" class="draft-note" role="status" hidden></p>
+
         </section>
 
         <!-- Main editor -->
@@ -178,10 +210,11 @@
         
                     </section>
         
+                    <p id="draftSaveStatus" class="draft-save-status" role="status"></p>
+                    
                     <button id="backBtn" class="secondary">
-                        Start a new recap
+                        Back to home
                     </button>
-        
                 </div>
         
             </div>
@@ -192,7 +225,8 @@
         
             <p>
                 Your memories stay yours.
-                Photos are processed on your device.
+                Photos and drafts are processed and stored
+                locally on your device.
             </p>
         
             <p>
@@ -206,7 +240,7 @@
             <a href="https://github.com/victoriav3" target="_blank" rel="noopener noreferrer">
                 Victoria Veprek
             </a>
-                · Once Around · v1.0 Beta</p>
+                · Once Around · v1.1 Beta</p>
         
         </footer>
         
@@ -397,6 +431,8 @@
     <script src="themes.js"></script>
     <script src="script.js"></script>
     <script src="export.js"></script>
+    <script src="drafts.js"></script>
+
 
 
 

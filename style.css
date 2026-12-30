@@ -950,3 +950,93 @@ dialog input {
 .site-footer a:hover {
     text-decoration: underline;
 }
+
+/* ==============================
+   LOCAL DRAFTS
+   ============================== */
+
+.saved-recap {
+    border-top: 1px solid var(--border);
+    margin-top: 28px;
+    padding-top: 20px;
+}
+
+.saved-recap h2 {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #777c70;
+    margin: 0 0 12px;
+}
+
+.saved-recap-card {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 14px;
+    width: 100%;
+    background: #eef0e7;
+    border: 1px solid #d8dfd0;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.saved-recap-card:hover {
+    background: #e5eadc;
+    border-color: var(--accent);
+}
+
+.saved-recap-icon {
+    color: var(--accent);
+    font-size: 26px;
+}
+
+.saved-recap-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.saved-recap-details strong {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.saved-recap-details>span {
+    font-size: 14px;
+}
+
+.saved-recap-details small,
+.draft-note,
+.draft-save-status {
+    color: #656b5f;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.draft-note {
+    margin: 10px 0 4px;
+}
+
+.draft-delete {
+    border: 0;
+    padding: 8px 0;
+    background: transparent;
+    color: #6d665d;
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.draft-save-status {
+    text-align: center;
+    margin: 10px 0 0;
+    min-height: 1.5em;
+}
+
+.draft-save-status[data-error="true"],
+#draftHomeStatus[data-error="true"] {
+    color: #9a493a;
+}

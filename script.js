@@ -41,10 +41,10 @@ const settings = {
 const layout = {
     centerX: W / 2,
     centerY: H / 2,
-    radiusX: 325,
-    radiusY: 700,
-    photoWidth: 300,
-    photoHeight: 260
+    radiusX: 340,
+    radiusY: 735,
+    photoWidth: 350,
+    photoHeight: 340
 };
 
 // Starting page
@@ -63,7 +63,7 @@ for (let i = 1; i <= 12; i++) {
 countSelect.value = 6;
 
 document.getElementById("yearBtn").onclick = () => {
-    startRecap(monthNames);
+    startNewDraft(monthNames);
 };
 
 document.getElementById("customBtn").onclick = () => {
@@ -74,7 +74,7 @@ document.getElementById("customBtn").onclick = () => {
         (_, i) => `Frame ${i + 1}`
     );
 
-    startRecap(names);
+    startNewDraft(names);
 };
 
 function startRecap(names) {
@@ -92,21 +92,7 @@ function startRecap(names) {
 }
 
 document.getElementById("backBtn").onclick = () => {
-    const hasPhotos = collections.some(
-        collection => collection.photos.length > 0
-    );
-
-    if (
-        hasPhotos &&
-        !confirm("Start over and remove your current photos?")
-    ) {
-        return;
-    }
-
-    collections = [];
-
-    document.getElementById("editorScreen").hidden = true;
-    document.getElementById("startScreen").hidden = false;
+    returnToDraftHome();
 };
 
 // Oval layout
@@ -363,10 +349,13 @@ document.getElementById("closeCollection").onclick = () => {
 };
 
 collectionName.addEventListener("input", () => {
+
     collections[selectedCollection].name =
         collectionName.value;
 
     render();
+
+    queueDraftSave();
 });
 
 // Load photographs locally
@@ -430,6 +419,7 @@ photoInput.addEventListener("change", async () => {
             const photo = await loadPhoto(file);
 
             collection.photos.push(photo);
+            queueDraftSave();
         } catch (error) {
             alert(`Could not open ${file.name}`);
         }
@@ -515,6 +505,8 @@ function refreshEditor() {
     createCollectionControls();
     updateStats();
     render();
+
+    queueDraftSave();
 }
 
 // Duration calculation
@@ -557,6 +549,7 @@ function updateStats() {
 document.getElementById("photoSpeed")
     .addEventListener("change", event => {
         settings.secondsPerPhoto = Number(event.target.value);
+        queueDraftSave();
         updateStats();
     });
 
@@ -641,6 +634,7 @@ function updateTextSettings() {
 
     settings.autoTextColor = autoTextColor.checked;
     settings.textColor = textColor.value;
+    queueDraftSave();
 
     textColor.disabled = settings.autoTextColor;
 
@@ -820,6 +814,7 @@ function renderBackgroundSwatches() {
 
         button.onclick = () => {
             settings.background = item.color;
+            queueDraftSave();
             customBackground.value = item.color;
 
             renderBackgroundSwatches();
@@ -844,6 +839,7 @@ document.getElementById("closeBackground").onclick = () => {
 
 customBackground.addEventListener("input", () => {
     settings.background = customBackground.value;
+    queueDraftSave();
 
     renderBackgroundSwatches();
     render();
@@ -890,6 +886,7 @@ function renderThemeOptions() {
 
         button.onclick = () => {
             settings.theme = theme.id;
+            queueDraftSave();
 
             renderThemeOptions();
             renderThemeColors();
@@ -936,7 +933,7 @@ function renderThemeColors() {
 
         button.onclick = () => {
             settings.background = item.color;
-
+            queueDraftSave();
             customBackground.value = item.color;
 
             renderThemeColors();
@@ -995,6 +992,7 @@ function renderPhotoStyleOptions() {
 
         button.onclick = () => {
             settings.photoStyle = style.id;
+            queueDraftSave();
 
             renderPhotoStyleOptions();
             render();
@@ -1048,6 +1046,7 @@ function updateCropPreview() {
     editingPhoto.cropMode = cropMode.value;
     editingPhoto.cropX = Number(cropX.value);
     editingPhoto.cropY = Number(cropY.value);
+    queueDraftSave();
 
     const frame = getPhotoFrame(editingPhoto);
 
